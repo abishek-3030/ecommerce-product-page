@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Product Page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @tailwind base;
+        @tailwind components;
+        @tailwind utilities;
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md p-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">ShopEase</h1>
+            <button class="bg-blue-500 text-white px-4 py-2 rounded">Cart (0)</button>
+        </div>
+    </nav>
+    
+    <!-- Product Section -->
+    <div class="container mx-auto p-6 grid md:grid-cols-2 gap-6 items-center">
+        <!-- Product Image -->
+        <div>
+            <img id="mainImage" src="assets/shoes1.jpeg" class="w-full rounded-lg shadow-lg hover:scale-105 transition-transform" alt="Product Image">
+        </div>
+        
+        <!-- Product Details -->
+        <div>
+            <h2 class="text-3xl font-bold">Amazing Product</h2>
+            <p class="text-gray-600 mt-2">This is a great product with excellent features and benefits.</p>
+            <p class="text-xl font-semibold text-green-600 mt-2">$99.99</p>
+            
+            <!-- Add to Cart Button -->
+            <button id="addToCart" class="mt-4 bg-blue-500 text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition">Add to Cart</button>
+            <p id="cartMessage" class="text-green-500 mt-2 hidden">Added to Cart!</p>
+            
+            <!-- Ratings & Reviews -->
+            <div class="mt-6">
+                <h3 class="text-xl font-bold">Customer Reviews</h3>
+                <p class="text-yellow-500 text-lg">⭐⭐⭐⭐☆</p>
+                <p class="text-gray-700 mt-1">"Fantastic product! Highly recommend." - User123</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("addToCart").addEventListener("click", function () {
+            let cartMessage = document.getElementById("cartMessage");
+            cartMessage.classList.remove("hidden");
+            setTimeout(() => cartMessage.classList.add("hidden"), 2000);
+        });
+    </script>
+</body>
+</html>
